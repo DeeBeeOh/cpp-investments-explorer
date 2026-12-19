@@ -13,10 +13,13 @@
   .tab.active{background:#0f172a;color:#fff;border-color:#0f172a}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
   .card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px;cursor:pointer}
-  .card:hover{border-color:#2563eb}
+  .card:hover,.click-row:hover{border-color:#2563eb;background:#f1f5f9}
+  .back{display:inline-block;margin-bottom:10px;padding:6px 10px;border:1px solid #cbd5e1;background:#fff;border-radius:8px;cursor:pointer;font-weight:600;color:#2563eb}
+  .detail{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px}
   .err{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;padding:12px;border-radius:8px;font-size:14px}
   table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden}
   th,td{padding:10px 12px;border-bottom:1px solid #e2e8f0;text-align:left;font-size:14px}
+  .click-row{cursor:pointer}
 </style>
 </head>
 <body>
@@ -26,61 +29,123 @@
     <div style="color:#64748b;font-size:14px">$866.2B CAD (Sept 30, 2026) · 12% Domestic / 88% International</div>
     <input id="q" placeholder="Search ticker, region, or deal..." style="margin-top:10px;width:100%;max-width:340px;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px" />
   </div>
-  <div class="tabs" id="tabs"></div>
-  <div id="bc" style="margin-bottom:10px;font-size:13px;color:#2563eb"></div>
+  <div class="tabs" id="tabs">
+    <button type="button" class="tab active" data-v="regions">By Region</button>
+    <button type="button" class="tab" data-v="assets">By Asset Class</button>
+    <button type="button" class="tab" data-v="stocks">Top Stocks (13F)</button>
+    <button type="button" class="tab" data-v="deals">Major Deals</button>
+  </div>
   <div id="app"></div>
 </div>
 <script>
-window.addEventListener("error", e => {
-  document.getElementById("app").innerHTML = `<div class="err">Script error: ${e.message}</div>`;
-});
-const REGIONS=[
-  {id:"us",name:"United States",type:"International",pct:51,val:"$443.2B CAD"},
-  {id:"apac",name:"Asia Pacific",type:"International",pct:17,val:"$148.7B CAD"},
-  {id:"europe",name:"Europe",type:"International",pct:15,val:"$129.7B CAD"},
-  {id:"canada",name:"Canada",type:"Domestic",pct:12,val:"$105.6B CAD"},
-  {id:"latam",name:"Latin America",type:"International",pct:5,val:"$39.2B CAD"}
-];
-const ASSETS=[
-  {name:"Public Equities",pct:36},{name:"Private Equity",pct:22},{name:"Real Assets",pct:20},
-  {name:"Government Bonds",pct:13},{name:"Credit",pct:9}
-];
-const STOCKS=[
-  ["NVDA","NVIDIA Corp","$12.11B","6.68%"],["AAPL","Apple Inc","$9.43B","5.20%"],["MSFT","Microsoft Corp","$7.97B","4.40%"],
-  ["AMZN","Amazon.com Inc","$4.71B","2.60%"],["GOOGL","Alphabet A","$4.15B","2.29%"],["AVGO","Broadcom Inc","$3.94B","2.17%"],
-  ["META","Meta Platforms","$3.39B","1.87%"],["GOOG","Alphabet C","$3.04B","1.68%"],["MU","Micron Tech","$2.90B","1.60%"],
-  ["BG","Bunge Global","$2.81B","1.55%"],["TSLA","Tesla Inc","$2.74B","1.51%"],["RY","Royal Bank","$2.08B","1.15%"],
-  ["TD","TD Bank","$1.97B","1.09%"],["SHOP","Shopify Inc","$1.78B","0.98%"]
-];
-const DEALS=[
-  ["atNorth (Data Centres)","Nordics","~US$1.6B"],["Blackstone SMA","Global","US$1.5B"],
-  ["Dream Industrial JV","Canada","C$1.0B"],["Ares Management","U.S.","+C$1.1B"]
-];
-const VIEWS=["regions","assets","stocks","deals"];
-const LABELS={regions:"By Region",assets:"By Asset Class",stocks:"Top Stocks (13F)",deals:"Major Deals"};
-let view="regions", selected=null;
-const app=document.getElementById("app"), tabs=document.getElementById("tabs"), bc=document.getElementById("bc"), q=document.getElementById("q");
-function draw(){
-  tabs.innerHTML=VIEWS.map(v=>`<button class="tab ${v===view?'active':''}" data-v="${v}">${LABELS[v]}</button>`).join("");
-  tabs.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{view=b.dataset.v;selected=null;draw();});
-  bc.innerHTML=selected?`<span style="cursor:pointer;text-decoration:underline" id="back">← Back</span> / ${selected}`:"";
-  if(document.getElementById("back"))document.getElementById("back").onclick=()=>{selected=null;draw();};
-  const term=q.value.trim().toLowerCase();
-  if(view==="regions"){
-    const list=REGIONS.filter(r=>!term||r.name.toLowerCase().includes(term));
-    app.innerHTML=`<div class="grid">${list.map(r=>`<div class="card" onclick="selected='${r.name}';draw()"><strong>${r.name}</strong> (${r.type})<div style="font-size:22px;font-weight:800;margin-top:6px">${r.pct}%</div><div style="color:#64748b;font-size:13px">${r.val}</div></div>`).join("")}</div>`;
-  } else if(view==="assets"){
-    app.innerHTML=`<div class="grid">${ASSETS.map(a=>`<div class="card"><strong>${a.name}</strong><div style="font-size:22px;font-weight:800;margin-top:6px">${a.pct}%</div></div>`).join("")}</div>`;
-  } else if(view==="stocks"){
-    const rows=STOCKS.filter(s=>!term||s.join(" ").toLowerCase().includes(term));
-    app.innerHTML=`<table><tr><th>Ticker</th><th>Company</th><th>Value (USD)</th><th>% 13F</th></tr>${rows.map(s=>`<tr><td><strong>${s[0]}</strong></td><td>${s[1]}</td><td>${s[2]}</td><td>${s[3]}</td></tr>`).join("")}</table>`;
-  } else {
-    const rows=DEALS.filter(d=>!term||d.join(" ").toLowerCase().includes(term));
-    app.innerHTML=`<table><tr><th>Deal</th><th>Jurisdiction</th><th>Value</th></tr>${rows.map(d=>`<tr><td><strong>${d[0]}</strong></td><td>${d[1]}</td><td>${d[2]}</td></tr>`).join("")}</table>`;
+(function(){
+  const app = document.getElementById("app");
+  const tabs = document.getElementById("tabs");
+  const q = document.getElementById("q");
+
+  window.addEventListener("error", function(e){
+    app.innerHTML = '<div class="err">Script error: ' + (e.message || "Unknown") + '</div>';
+  });
+
+  const REGIONS = [
+    {id:"us",name:"United States",type:"International",pct:51,val:"$443.2B CAD"},
+    {id:"apac",name:"Asia Pacific",type:"International",pct:17,val:"$148.7B CAD"},
+    {id:"europe",name:"Europe",type:"International",pct:15,val:"$129.7B CAD"},
+    {id:"canada",name:"Canada",type:"Domestic",pct:12,val:"$105.6B CAD"},
+    {id:"latam",name:"Latin America",type:"International",pct:5,val:"$39.2B CAD"}
+  ];
+  const ASSETS = [
+    {id:"public",name:"Public Equities",pct:36,note:"1,700+ global stocks & index exposure."},
+    {id:"pe",name:"Private Equity",pct:22,note:"Direct buyouts & VC/PE fund commitments."},
+    {id:"real",name:"Real Assets",pct:20,note:"Warehouses, data centres, housing & energy."},
+    {id:"bonds",name:"Government Bonds",pct:13,note:"Sovereign debt & liquidity reserves."},
+    {id:"credit",name:"Credit",pct:9,note:"Corporate credit, real estate debt & royalties."}
+  ];
+  const STOCKS = [
+    ["NVDA","NVIDIA Corp","$12.11B","6.68%","us"],["AAPL","Apple Inc","$9.43B","5.20%","us"],
+    ["MSFT","Microsoft Corp","$7.97B","4.40%","us"],["AMZN","Amazon.com Inc","$4.71B","2.60%","us"],
+    ["GOOGL","Alphabet A","$4.15B","2.29%","us"],["AVGO","Broadcom Inc","$3.94B","2.17%","us"],
+    ["META","Meta Platforms","$3.39B","1.87%","us"],["GOOG","Alphabet C","$3.04B","1.68%","us"],
+    ["MU","Micron Tech","$2.90B","1.60%","us"],["BG","Bunge Global","$2.81B","1.55%","us"],
+    ["TSLA","Tesla Inc","$2.74B","1.51%","us"],["RY","Royal Bank","$2.08B","1.15%","canada"],
+    ["TD","TD Bank","$1.97B","1.09%","canada"],["SHOP","Shopify Inc","$1.78B","0.98%","canada"]
+  ];
+  const DEALS = [
+    ["atNorth (Data Centres)","Nordics","~US$1.6B","europe"],["Blackstone SMA","Global","US$1.5B","us"],
+    ["Dream Industrial JV","Canada","C$1.0B","canada"],["Ares Management","U.S.","+C$1.1B","us"]
+  ];
+
+  let view = "regions", detail = null;
+
+  function esc(s){ return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+  function render(){
+    tabs.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.v === view));
+    const term = q.value.trim().toLowerCase();
+
+    if (detail) {
+      let body = "";
+      if (detail.kind === "region") {
+        const r = REGIONS.find(x => x.id === detail.id);
+        const sRows = STOCKS.filter(s => s[4] === r.id);
+        const dRows = DEALS.filter(d => d[3] === r.id);
+        body = '<h3>' + esc(r.name) + ' (' + r.pct + '% · ' + r.val + ')</h3>' +
+          (sRows.length ? '<p><strong>Public Stocks:</strong> ' + sRows.map(s => esc(s[0] + ' ' + s[2])).join(', ') + '</p>' : '') +
+          (dRows.length ? '<p><strong>Deals:</strong> ' + dRows.map(d => esc(d[0] + ' ' + d[2])).join(', ') + '</p>' : '');
+      } else if (detail.kind === "asset") {
+        const a = ASSETS.find(x => x.id === detail.id);
+        body = '<h3>' + esc(a.name) + ' (' + a.pct + '%)</h3><p>' + esc(a.note) + '</p>';
+      } else if (detail.kind === "stock") {
+        const s = STOCKS.find(x => x[0] === detail.id);
+        body = '<h3>' + esc(s[1]) + ' (' + esc(s[0]) + ')</h3><p>Value: ' + esc(s[2]) + ' · Share of 13F: ' + esc(s[3]) + '</p>';
+      } else if (detail.kind === "deal") {
+        const d = DEALS[detail.id];
+        body = '<h3>' + esc(d[0]) + '</h3><p>Jurisdiction: ' + esc(d[1]) + ' · Value: ' + esc(d[2]) + '</p>';
+      }
+      app.innerHTML = '<button type="button" class="back" data-back="1">← Back</button><div class="detail">' + body + '</div>';
+      return;
+    }
+
+    if (view === "regions") {
+      const list = REGIONS.filter(r => !term || r.name.toLowerCase().includes(term));
+      app.innerHTML = '<div class="grid">' + list.map(r =>
+        '<div class="card" data-kind="region" data-id="' + r.id + '"><strong>' + esc(r.name) + '</strong> (' + r.type + ')<div style="font-size:22px;font-weight:800;margin-top:6px">' + r.pct + '%</div><div style="color:#64748b;font-size:13px">' + r.val + '</div></div>'
+      ).join("") + '</div>';
+    } else if (view === "assets") {
+      const list = ASSETS.filter(a => !term || a.name.toLowerCase().includes(term));
+      app.innerHTML = '<div class="grid">' + list.map(a =>
+        '<div class="card" data-kind="asset" data-id="' + a.id + '"><strong>' + esc(a.name) + '</strong><div style="font-size:22px;font-weight:800;margin-top:6px">' + a.pct + '%</div><div style="color:#64748b;font-size:13px">' + esc(a.note) + '</div></div>'
+      ).join("") + '</div>';
+    } else if (view === "stocks") {
+      const rows = STOCKS.filter(s => !term || s.join(" ").toLowerCase().includes(term));
+      app.innerHTML = '<table><tr><th>Ticker</th><th>Company</th><th>Value (USD)</th><th>% 13F</th></tr>' +
+        rows.map(s => '<tr class="click-row" data-kind="stock" data-id="' + s[0] + '"><td><strong>' + s[0] + '</strong></td><td>' + esc(s[1]) + '</td><td>' + s[2] + '</td><td>' + s[3] + '</td></tr>').join("") + '</table>';
+    } else {
+      const rows = DEALS.filter(d => !term || d.join(" ").toLowerCase().includes(term));
+      app.innerHTML = '<table><tr><th>Deal</th><th>Jurisdiction</th><th>Value</th></tr>' +
+        rows.map((d, i) => '<tr class="click-row" data-kind="deal" data-id="' + i + '"><td><strong>' + esc(d[0]) + '</strong></td><td>' + esc(d[1]) + '</td><td>' + esc(d[2]) + '</td></tr>').join("") + '</table>';
+    }
   }
-}
-q.oninput=draw;
-draw();
+
+  tabs.addEventListener("click", function(e){
+    const btn = e.target.closest(".tab");
+    if (!btn) return;
+    view = btn.dataset.v;
+    detail = null;
+    render();
+  });
+
+  app.addEventListener("click", function(e){
+    if (e.target.closest("[data-back]")) { detail = null; render(); return; }
+    const target = e.target.closest("[data-kind]");
+    if (!target) return;
+    detail = { kind: target.dataset.kind, id: target.dataset.kind === "deal" ? Number(target.dataset.id) : target.dataset.id };
+    render();
+  });
+
+  q.addEventListener("input", render);
+  render();
+})();
 </script>
 </body>
 </html>
