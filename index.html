@@ -3,250 +3,84 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>CPP Investments ($866.2B CAD) — Interactive Drill-Down Explorer</title>
+<title>CPP Investments Drill-Down Explorer</title>
 <style>
-  :root {
-    --bg: #f8fafc;
-    --card: #ffffff;
-    --text: #0f172a;
-    --muted: #64748b;
-    --border: #e2e8f0;
-    --primary: #0f172a;
-    --accent: #2563eb;
-    --c1: #2563eb;
-    --c2: #0ea5e9;
-    --c3: #10b981;
-    --c4: #f59e0b;
-    --c5: #8b5cf6;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.5;
-  }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 20px; }
-  header {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 20px;
-    margin-bottom: 18px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-  }
-  header h1 { margin: 0; font-size: 1.35rem; }
-  header p { margin: 4px 0 0; font-size: 0.9rem; color: var(--muted); }
-  .search-box {
-    padding: 9px 14px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    min-width: 240px;
-    font-size: 0.9rem;
-  }
-  .breadcrumbs {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 16px;
-    font-size: 0.9rem;
-  }
-  .crumb-btn {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 5px 10px;
-    cursor: pointer;
-    color: var(--accent);
-    font-weight: 600;
-  }
-  .crumb-btn:hover { background: #eff6ff; }
-  .crumb-current { font-weight: 600; color: var(--text); }
-  .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
-  .tab {
-    padding: 8px 14px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    background: var(--card);
-    cursor: pointer;
-    font-weight: 600;
-    font-size: 0.88rem;
-  }
-  .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 14px;
-  }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 16px;
-    cursor: pointer;
-    transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease;
-  }
-  .card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(15,23,42,.06);
-    border-color: var(--accent);
-  }
-  .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-  .badge {
-    font-size: 0.72rem;
-    padding: 2px 8px;
-    border-radius: 999px;
-    background: #eff6ff;
-    color: var(--accent);
-    font-weight: 700;
-    white-space: nowrap;
-  }
-  .badge.dom { background: #ecfdf5; color: #059669; }
-  .val { font-size: 1.4rem; font-weight: 800; margin: 8px 0 4px; }
-  .sub { font-size: 0.85rem; color: var(--muted); }
-  .bar-bg { height: 7px; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin-top: 10px; }
-  .bar-fill { height: 100%; border-radius: 99px; }
-  .table-wrap {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    overflow-x: auto;
-    margin-top: 14px;
-  }
-  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-  th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--border); }
-  th { background: #f8fafc; color: var(--muted); font-weight: 700; font-size: 0.78rem; text-transform: uppercase; }
-  tr.click-row { cursor: pointer; }
-  tr.click-row:hover td { background: #f1f5f9; }
-  .detail-box {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 22px;
-  }
-  .detail-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 12px;
-    margin: 16px 0;
-  }
-  .stat { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
-  .stat-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; }
-  .stat-val { font-size: 1.15rem; font-weight: 700; margin-top: 3px; }
-  footer { margin-top: 24px; font-size: 0.78rem; color: var(--muted); text-align: center; }
+  body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#f8fafc;color:#0f172a}
+  .wrap{max-width:1100px;margin:0 auto;padding:16px}
+  .hdr{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px;margin-bottom:12px}
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .tab{padding:8px 12px;border:1px solid #cbd5e1;background:#fff;border-radius:8px;cursor:pointer;font-weight:600}
+  .tab.active{background:#0f172a;color:#fff;border-color:#0f172a}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+  .card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px;cursor:pointer}
+  .card:hover{border-color:#2563eb}
+  .err{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;padding:12px;border-radius:8px;font-size:14px}
+  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden}
+  th,td{padding:10px 12px;border-bottom:1px solid #e2e8f0;text-align:left;font-size:14px}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <div>
-      <h1>CPP Investments Drill-Down Explorer</h1>
-      <p>Total Net Assets: <strong>$866.2B CAD</strong> (Sept 30, 2026) &middot; 12% Domestic / 88% International</p>
-    </div>
-    <input id="search" class="search-box" type="search" placeholder="Search stock, ticker, region, or deal..." />
-  </header>
-
-  <div class="tabs" id="tabs">
-    <button class="tab active" data-view="regions">By Region &amp; Jurisdiction</button>
-    <button class="tab" data-view="assets">By Asset Class</button>
-    <button class="tab" data-view="stocks">Top 25 Public Stocks (13F)</button>
-    <button class="tab" data-view="deals">Major Private &amp; Real Asset Deals</button>
-    <button class="tab" data-view="policy">Proposed Changes &amp; Sponsors</button>
+  <div class="hdr">
+    <h2 style="margin:0 0 4px">CPP Investments Drill-Down Explorer</h2>
+    <div style="color:#64748b;font-size:14px">$866.2B CAD (Sept 30, 2026) · 12% Domestic / 88% International</div>
+    <input id="q" placeholder="Search ticker, region, or deal..." style="margin-top:10px;width:100%;max-width:340px;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px" />
   </div>
-
-  <div class="breadcrumbs" id="breadcrumbs"></div>
-  <main id="app"></main>
-  <footer>Source: CPP Investments FY2026 Annual Report &amp; Q3 2026 SEC 13F Filing ($181.31B USD North American equities). Click any card or row to drill down.</footer>
+  <div class="tabs" id="tabs"></div>
+  <div id="bc" style="margin-bottom:10px;font-size:13px;color:#2563eb"></div>
+  <div id="app"></div>
 </div>
-
 <script>
-const REGIONS = [
-  { id: "us", name: "United States", type: "International", value: "$443.2B CAD", pct: 51, color: "var(--c1)", note: "U.S. public/private equities, data centres, private credit, healthcare, packaging." },
-  { id: "apac", name: "Asia Pacific", type: "International", value: "$148.7B CAD", pct: 17, color: "var(--c2)", note: "Australia, Japan, India, South Korea, New Zealand." },
-  { id: "europe", name: "Europe", type: "International", value: "$129.7B CAD", pct: 15, color: "var(--c3)", note: "United Kingdom, Germany, Denmark, Nordic region." },
-  { id: "canada", name: "Canada", type: "Domestic", value: "$105.6B CAD", pct: 12, color: "var(--c4)", note: "Ontario, Quebec, Alberta (data centres, industrial real estate, toll roads, financials)." },
-  { id: "latam", name: "Latin America", type: "International", value: "$39.2B CAD", pct: 5, color: "var(--c5)", note: "Brazil and regional energy/infrastructure." }
+window.addEventListener("error", e => {
+  document.getElementById("app").innerHTML = `<div class="err">Script error: ${e.message}</div>`;
+});
+const REGIONS=[
+  {id:"us",name:"United States",type:"International",pct:51,val:"$443.2B CAD"},
+  {id:"apac",name:"Asia Pacific",type:"International",pct:17,val:"$148.7B CAD"},
+  {id:"europe",name:"Europe",type:"International",pct:15,val:"$129.7B CAD"},
+  {id:"canada",name:"Canada",type:"Domestic",pct:12,val:"$105.6B CAD"},
+  {id:"latam",name:"Latin America",type:"International",pct:5,val:"$39.2B CAD"}
 ];
-
-const ASSET_CLASSES = [
-  { id: "public", name: "Public Equities", pct: 36, color: "var(--c1)", desc: "Shares of 1,700+ publicly traded companies on global stock exchanges plus index exposure." },
-  { id: "pe", name: "Private Equity", pct: 22, color: "var(--c2)", desc: "Direct ownership stakes in private companies and commitments to buyout/venture capital funds." },
-  { id: "real", name: "Real Assets", pct: 20, color: "var(--c3)", desc: "Real estate (warehouses, data centres, apartments), infrastructure, and energy assets." },
-  { id: "bonds", name: "Government Bonds", pct: 13, color: "var(--c4)", desc: "Sovereign debt issued by stable governments for liquidity and downside protection." },
-  { id: "credit", name: "Credit", pct: 9, color: "var(--c5)", desc: "Private corporate loans, real estate debt, structured credit, and drug royalties." }
+const ASSETS=[
+  {name:"Public Equities",pct:36},{name:"Private Equity",pct:22},{name:"Real Assets",pct:20},
+  {name:"Government Bonds",pct:13},{name:"Credit",pct:9}
 ];
-
-const STOCKS = [
-  { rank:1, ticker:"NVDA", name:"NVIDIA Corp", shares:"53,011,712", val:"$12.11B USD", pct:"6.68%", chg:"+3.08% (+1.58M)", region:"us" },
-  { rank:2, ticker:"AAPL", name:"Apple Inc", shares:"28,319,074", val:"$9.43B USD", pct:"5.20%", chg:"+6.90% (+1.83M)", region:"us" },
-  { rank:3, ticker:"MSFT", name:"Microsoft Corp", shares:"15,548,661", val:"$7.97B USD", pct:"4.40%", chg:"+2.58% (+392k)", region:"us" },
-  { rank:4, ticker:"AMZN", name:"Amazon.com Inc", shares:"18,894,229", val:"$4.71B USD", pct:"2.60%", chg:"+8.69% (+1.51M)", region:"us" },
-  { rank:5, ticker:"GOOGL", name:"Alphabet Inc (Class A)", shares:"12,068,200", val:"$4.15B USD", pct:"2.29%", chg:"-6.97% (-905k)", region:"us" },
-  { rank:6, ticker:"AVGO", name:"Broadcom Inc", shares:"11,205,906", val:"$3.94B USD", pct:"2.17%", chg:"-13.97% (-1.82M)", region:"us" },
-  { rank:7, ticker:"META", name:"Meta Platforms Inc", shares:"4,669,991", val:"$3.39B USD", pct:"1.87%", chg:"-1.08% (-51k)", region:"us" },
-  { rank:8, ticker:"GOOG", name:"Alphabet Inc (Class C)", shares:"8,925,328", val:"$3.04B USD", pct:"1.68%", chg:"-0.34% (-31k)", region:"us" },
-  { rank:9, ticker:"MU", name:"Micron Technology Inc", shares:"2,720,679", val:"$2.90B USD", pct:"1.60%", chg:"-16.50% (-538k)", region:"us" },
-  { rank:10, ticker:"BG", name:"Bunge Global SA", shares:"26,247,358", val:"$2.81B USD", pct:"1.55%", chg:"Unchanged", region:"us" },
-  { rank:11, ticker:"TSLA", name:"Tesla Inc", shares:"7,709,436", val:"$2.74B USD", pct:"1.51%", chg:"+3.12% (+233k)", region:"us" },
-  { rank:12, ticker:"JPM", name:"JPMorgan Chase & Co", shares:"6,999,152", val:"$2.32B USD", pct:"1.28%", chg:"-12.74% (-1.02M)", region:"us" },
-  { rank:13, ticker:"RY", name:"Royal Bank of Canada", shares:"10,562,237", val:"$2.08B USD", pct:"1.15%", chg:"-3.99% (-439k)", region:"canada" },
-  { rank:14, ticker:"AMD", name:"Advanced Micro Devices", shares:"3,270,336", val:"$2.00B USD", pct:"1.10%", chg:"-25.77% (-1.14M)", region:"us" },
-  { rank:15, ticker:"TD", name:"TD Bank", shares:"16,776,402", val:"$1.97B USD", pct:"1.09%", chg:"+32.27% (+4.09M)", region:"canada" },
-  { rank:16, ticker:"LLY", name:"Eli Lilly & Co", shares:"1,645,650", val:"$1.90B USD", pct:"1.05%", chg:"-4.05% (-69k)", region:"us" },
-  { rank:17, ticker:"BRK.B", name:"Berkshire Hathaway Inc", shares:"3,662,530", val:"$1.82B USD", pct:"1.01%", chg:"+4.71% (+165k)", region:"us" },
-  { rank:18, ticker:"SHOP", name:"Shopify Inc", shares:"12,026,583", val:"$1.78B USD", pct:"0.98%", chg:"+34.64% (+3.09M)", region:"canada" },
-  { rank:19, ticker:"XOM", name:"ExxonMobil Corp", shares:"9,301,949", val:"$1.51B USD", pct:"0.84%", chg:"New Position", region:"us" },
-  { rank:20, ticker:"INTC", name:"Intel Corp", shares:"11,422,637", val:"$1.37B USD", pct:"0.76%", chg:"-13.71% (-1.82M)", region:"us" },
-  { rank:21, ticker:"JNJ", name:"Johnson & Johnson", shares:"5,105,914", val:"$1.35B USD", pct:"0.75%", chg:"-3.37% (-178k)", region:"us" },
-  { rank:22, ticker:"CNQ", name:"Canadian Natural Resources", shares:"26,183,317", val:"$1.23B USD", pct:"0.68%", chg:"-32.23% (-12.45M)", region:"canada" },
-  { rank:23, ticker:"TRP", name:"TC Energy Corp", shares:"20,764,206", val:"$1.20B USD", pct:"0.66%", chg:"+19.63% (+3.41M)", region:"canada" },
-  { rank:24, ticker:"DLR", name:"Digital Realty Trust Inc", shares:"6,740,506", val:"$1.18B USD", pct:"0.65%", chg:"+2.75% (+180k)", region:"us" },
-  { rank:25, ticker:"BMO", name:"Bank of Montreal", shares:"6,936,927", val:"$1.16B USD", pct:"0.64%", chg:"-4.40% (-319k)", region:"canada" }
+const STOCKS=[
+  ["NVDA","NVIDIA Corp","$12.11B","6.68%"],["AAPL","Apple Inc","$9.43B","5.20%"],["MSFT","Microsoft Corp","$7.97B","4.40%"],
+  ["AMZN","Amazon.com Inc","$4.71B","2.60%"],["GOOGL","Alphabet A","$4.15B","2.29%"],["AVGO","Broadcom Inc","$3.94B","2.17%"],
+  ["META","Meta Platforms","$3.39B","1.87%"],["GOOG","Alphabet C","$3.04B","1.68%"],["MU","Micron Tech","$2.90B","1.60%"],
+  ["BG","Bunge Global","$2.81B","1.55%"],["TSLA","Tesla Inc","$2.74B","1.51%"],["RY","Royal Bank","$2.08B","1.15%"],
+  ["TD","TD Bank","$1.97B","1.09%"],["SHOP","Shopify Inc","$1.78B","0.98%"]
 ];
-
-const DEALS = [
-  { name:"atNorth (Data Centres)", asset:"real", region:"europe", jurisdiction:"Nordic Region (Europe)", value:"~US$1.6B", structure:"60% controlling interest (Equinix owns ~40%)" },
-  { name:"Blackstone Separately Managed Account", asset:"credit", region:"us", jurisdiction:"Global", value:"US$1.5B", structure:"Diversified corporate, real estate & structured credit" },
-  { name:"Ares Management", asset:"public", region:"us", jurisdiction:"United States", value:"+C$1.1B added", structure:"2.0% total ownership stake" },
-  { name:"Dream Industrial Joint Venture", asset:"real", region:"canada", jurisdiction:"Canada (ON, QC, AB)", value:"C$1.0B equity", structure:"90% JV share; 12 industrial warehouses (3.6M sq. ft.)" },
-  { name:"Medline Inc.", asset:"public", region:"us", jurisdiction:"United States", value:"C$411M", structure:"0.6% stake in medical-surgical supply chain" },
-  { name:"Nuveen CRE Debt Strategy", asset:"credit", region:"apac", jurisdiction:"Australia", value:"A$300M (C$264M)", structure:"Senior & junior loans backed by prime real estate" },
-  { name:"Aadhar Housing Finance", asset:"pe", region:"apac", jurisdiction:"India", value:"US$175M", structure:"Affordable housing finance (with Blackstone Asia)" },
-  { name:"Pacific Equity Partners Fund VII", asset:"pe", region:"apac", jurisdiction:"Australia & NZ", value:"C$135M", structure:"Buyout fund commitment" },
-  { name:"Zentiva", asset:"pe", region:"europe", jurisdiction:"Europe", value:"US$104M", structure:"Indirect acquisition of generics/OTC pharma (w/ GTCR)" },
-  { name:"Sealed Air", asset:"pe", region:"us", jurisdiction:"United States", value:"US$100M", structure:"Minority stake in packaging giant (with CD&R)" },
-  { name:"Glenwood Korea PE Fund III", asset:"pe", region:"apac", jurisdiction:"South Korea", value:"US$100M", structure:"Mid-market control carve-out fund" },
-  { name:"Accel Leaders 5", asset:"pe", region:"us", jurisdiction:"U.S., Europe, India", value:"US$100M", structure:"Later-stage technology venture capital" },
-  { name:"Definity Financial Corp", asset:"public", region:"canada", jurisdiction:"Canada", value:"C$73M", structure:"0.8% stake in P&C insurance" },
-  { name:"Accel Core", asset:"pe", region:"us", jurisdiction:"Global", value:"US$50M", structure:"Early/core tech (AI, security, defense, fintech)" },
-  { name:"Federal Bank", asset:"pe", region:"apac", jurisdiction:"India", value:"US$27M", structure:"Private bank equity (with Blackstone Asia)" }
+const DEALS=[
+  ["atNorth (Data Centres)","Nordics","~US$1.6B"],["Blackstone SMA","Global","US$1.5B"],
+  ["Dream Industrial JV","Canada","C$1.0B"],["Ares Management","U.S.","+C$1.1B"]
 ];
-
-const POLICIES = [
-  { title:"Dual Mandate / Higher Domestic Investment", sponsor:"Coalition to Support Investment in Canada & Gov't of Canada (Dept. of Finance)", status:"Proposed", detail:"Changing the CPPIB Act to add a dual mandate requiring more investment in Canadian small/mid-size firms and domestic infrastructure." },
-  { title:"Base CPP Contribution Rate Reduction (Bill C-30)", sponsor:"Government of Canada (with provincial support)", status:"Enacted (Effective 2027)", detail:"Lowers combined base CPP rate from 9.9% to 9.5% starting in 2027 (4.75% each employee/employer), reducing inflows by >$3B/yr." },
-  { title:"Alberta Pension Plan (APP) Withdrawal", sponsor:"Government of Alberta (Premier Danielle Smith / UCP)", status:"Under Discussion", detail:"Proposes moving Alberta out of CPP. Share estimates range from 53% (LifeWorks) to 20–25% (independent/Chief Actuary estimates)." },
-  { title:"Climate & ESG Divestment Litigation", sponsor:"Four CPP contributors represented by Ecojustice", status:"Dismissed (Dec 7, 2026)", detail:"Sought to compel divestment from certain fossil fuels. Dismissed by the Ontario Superior Court of Justice." }
-];
-
-let state = { view: "regions", stack: [] };
-const app = document.getElementById("app");
-const bc = document.getElementById("breadcrumbs");
-const search = document.getElementById("search");
-
-function setView(view) {
-  state = { view, stack: [] };
-  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.view === view));
-  render();
+const VIEWS=["regions","assets","stocks","deals"];
+const LABELS={regions:"By Region",assets:"By Asset Class",stocks:"Top Stocks (13F)",deals:"Major Deals"};
+let view="regions", selected=null;
+const app=document.getElementById("app"), tabs=document.getElementById("tabs"), bc=document.getElementById("bc"), q=document.getElementById("q");
+function draw(){
+  tabs.innerHTML=VIEWS.map(v=>`<button class="tab ${v===view?'active':''}" data-v="${v}">${LABELS[v]}</button>`).join("");
+  tabs.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{view=b.dataset.v;selected=null;draw();});
+  bc.innerHTML=selected?`<span style="cursor:pointer;text-decoration:underline" id="back">← Back</span> / ${selected}`:"";
+  if(document.getElementById("back"))document.getElementById("back").onclick=()=>{selected=null;draw();};
+  const term=q.value.trim().toLowerCase();
+  if(view==="regions"){
+    const list=REGIONS.filter(r=>!term||r.name.toLowerCase().includes(term));
+    app.innerHTML=`<div class="grid">${list.map(r=>`<div class="card" onclick="selected='${r.name}';draw()"><strong>${r.name}</strong> (${r.type})<div style="font-size:22px;font-weight:800;margin-top:6px">${r.pct}%</div><div style="color:#64748b;font-size:13px">${r.val}</div></div>`).join("")}</div>`;
+  } else if(view==="assets"){
+    app.innerHTML=`<div class="grid">${ASSETS.map(a=>`<div class="card"><strong>${a.name}</strong><div style="font-size:22px;font-weight:800;margin-top:6px">${a.pct}%</div></div>`).join("")}</div>`;
+  } else if(view==="stocks"){
+    const rows=STOCKS.filter(s=>!term||s.join(" ").toLowerCase().includes(term));
+    app.innerHTML=`<table><tr><th>Ticker</th><th>Company</th><th>Value (USD)</th><th>% 13F</th></tr>${rows.map(s=>`<tr><td><strong>${s[0]}</strong></td><td>${s[1]}</td><td>${s[2]}</td><td>${s[3]}</td></tr>`).join("")}</table>`;
+  } else {
+    const rows=DEALS.filter(d=>!term||d.join(" ").toLowerCase().includes(term));
+    app.innerHTML=`<table><tr><th>Deal</th><th>Jurisdiction</th><th>Value</th></tr>${rows.map(d=>`<tr><td><strong>${d[0]}</strong></td><td>${d[1]}</td><td>${d[2]}</td></tr>`).join("")}</table>`;
+  }
 }
-document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => setView(t.dataset.view)));
-search.addEventListener("input", () => render());
-
-function pushDetail(item) { state.stack.push(item); render(); }
-function popTo(idx) { state.stack = state.stack.slice(0,
+q.oninput=draw;
+draw();
+</script>
+</body>
+</html>
